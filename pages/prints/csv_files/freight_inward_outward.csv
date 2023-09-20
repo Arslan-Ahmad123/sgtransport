@@ -1,0 +1,4 @@
+Date,"Supply Point","Customer/
+Distributor/Warehouse BASIS CODE","Customer/Distributor/Warehouse NAME","Shipment Number","Vehicle Reg.#","Bill-T No","Article Code","Quantity PHC",Rates/Ton,"SKU Weight Kg","Net Weight Ton","Discount Factor","Inward Amount","Outward Freight"
+2023-08-17,3042,309000045,"Coca Cola Ladhewala",12345678901,LES-14-3339,50-HO,800-000-209,1440,1054,16.67,24.0048,,25301.06,
+2023-08-17,3042,309000045,"Coca Cola Ladhewala",12345678901,LES-14-3339,50-HO,800-000-525,24,,,,,,458

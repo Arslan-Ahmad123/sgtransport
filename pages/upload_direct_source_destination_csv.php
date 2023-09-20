@@ -1,0 +1,142 @@
+<?php
+
+include '../includes/connection.php';
+include '../includes/sidebar.php';
+
+?>
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+
+  <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
+  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" rel="stylesheet">
+
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link href="assets/css/paper-dashboard.css?v=2.0.1" rel="stylesheet" />
+
+  <link href="assets/demo/demo.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+  <style>
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .nohover {
+      text-decoration: none !important;
+    }
+
+    /* Firefox */
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    .row {
+      margin-top: 40px;
+      padding: 0 10px;
+    }
+
+    .clickable {
+      cursor: pointer;
+    }
+
+    .panel-heading span {
+      margin-top: -20px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body class="">
+  <div class="wrapper ">
+    <div class="content">
+      <?php
+
+      if (isset($_POST['done'])) {
+          $sending_location = ((trim($_POST['sending_location']) == '') ? '' : $_POST['sending_location']);
+            $added_date = date("Y-m-d");
+            $adder_id = $_SESSION['MEMBER_ID'];
+            if($db->query("SELECT * FROM sending_location WHERE sending_location='$sending_location'")->num_rows>0) {
+              echo '<div id="failed_msg"><div class="alert alert-danger" style=" padding-top:15px; height:50px">
+                      <button data-dismiss="alert" class="close" style="font-size:25px">×</button>
+                      <strong>Error...!</strong> <b>Duplicate Sending Location Not Allowed.</b>
+                  </div></div><br>'; 
+            } else {
+            $query = "INSERT INTO sending_location(sending_location,created_at,created_by) VALUES('$sending_location','$added_date','$adder_id')";
+            if ($db->query($query)) {
+              echo '<div id="success_msg"><div class="alert alert-success" style="padding-top:10px; height:50px">
+                      <button data-dismiss="alert" class="close" style="font-size:25px">×</button>
+                      <strong>Success...!</strong> <b>Sending Location Has Been Added Successfully.</b>
+                  </div></div><br>';
+            
+          }
+            }
+        }
+      
+
+      ?>
+
+      <a href="direct_source_destination" style="text-decoration:none;">
+        <button class="btn" style="background-color: #4e73df; color:white; margin-bottom: 10px; margin-top: -15px;"><b>Direct Source & Destination</b></button>
+      </a>
+
+      <div class="panel" style=" margin-top: 0px">
+        <div class="panel-heading" style="background-color: #4e73df; border-radius: 4px 4px 0px 0px">
+          <h3 class="panel-title" style="color: white; padding-left:15px; padding-top:8px; padding-bottom: 8px; font-size: 16px"><b><i class="fa fa-reorder" style="color:white"></i> Upload Direct Source & Destination</b></h3>
+
+        </div>
+
+        <div class="panel-body" style="border:1px solid #66615B; margin-top: -10px; padding-left:20px; padding-right:20px; padding-bottom:20px">
+	
+		
+		
+				<form class="form-horizontal well" action="import_direct_sd.php" method="post" name="upload_excel" enctype="multipart/form-data">
+		      <div class="form-group row text-left text-primary" >
+        <div class="col-sm-3" >
+          <b style="color:black;">CSV File <span style="color:red;">*</span>:</b>
+        </div>
+        <div class="col-sm-5">
+          	<input type="file" name="file" id="file" class="input-large">
+        </div>
+      </div>
+		
+						
+						<div class="control-group">
+							<div class="controls">
+							<button type="submit" id="submit" name="Import" class="btn btn-primary btn-block" style="font-weight:bold" data-loading-text="Loading...">Upload</button>
+							</div>
+						</div>
+				
+				</form>
+			
+		
+		
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+  <?php
+  include '../includes/footer.php';
+  ?>
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</body>
+
+</html>

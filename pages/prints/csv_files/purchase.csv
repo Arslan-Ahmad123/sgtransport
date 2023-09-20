@@ -1,0 +1,7 @@
+"Bill No.",Date,Item,Qty,Amount,"Vendor Code","Vendor Name",Description
+1,2023-06-03,RT081,10,3000,VEN01,AHMAD,"Break Valve kit"
+2,2023-06-03,RT081,5,2250,VEN01,AHMAD,"Break Valve kit"
+3,2023-06-21,FL003,10,0,VEN01,AHMAD,"Filter 206"
+4,2023-06-21,FL003,8,1600,VEN01,AHMAD,"Filter 206"
+5,2023-06-21,FL003,9,4500,VEN01,AHMAD,"Filter 206"
+,,Total,42,11350,,

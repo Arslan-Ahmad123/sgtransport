@@ -1,0 +1,8 @@
+"Bill No.",Date,Item,Qty,"Unit Rate",Vehicle,Total,Name
+1,2023-06-03,RT081,10,300,CAM-9527,3000,"Break Valve kit"
+2,2023-06-03,RT081,10,300,CAM-9527,3000,"Break Valve kit"
+3,2023-06-03,RT081,5,450,CAM-9526,2250,"Break Valve kit"
+4,2023-06-21,FL003,1,200," JV-9504 ",200,"Filter 206"
+5,2023-06-21,FL003,2,200," JV-9508 ",400,"Filter 206"
+6,2023-06-21,FL003,1,500," JV-9501 ",500,"Filter 206"
+,,"Total Qty",29,,Total,9350,
